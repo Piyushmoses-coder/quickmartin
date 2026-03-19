@@ -1,153 +1,427 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeoStore Pro</title>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeoStore Grocery | Smart Fresh Shopping</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="home">
+      <nav class="nav container">
+        <a class="logo" href="#home">
+          <span class="logo-dot"></span>
+          NeoStore
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#products">Products</a>
+          <a href="#offers">Offers</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="btn btn-ghost" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      </nav>
 
-<style>
-body{margin:0;font-family:sans-serif;background:#f4f4f4}
+      <div class="hero-content container">
+        <div>
+          <p class="badge">⚡ Future-Ready Grocery Platform</p>
+          <h1>
+            Welcome to <span>NeoStore Grocery</span><br />
+            A very different, advanced online store.
+          </h1>
+          <p>
+            Buy farm-fresh groceries with AI smart suggestions, live stock updates,
+            and lightning-fast delivery tracking.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">Shop Now</a>
+            <a class="btn btn-secondary" href="#offers">Explore Deals</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Live Cart Insight</h3>
+          <ul>
+            <li><strong>12</strong> Fresh items in stock near you</li>
+            <li><strong>18 min</strong> average delivery ETA</li>
+            <li><strong>20%</strong> savings with NeoPass</li>
+          </ul>
+          <button class="btn btn-primary full">Activate NeoPass</button>
+        </div>
+      </div>
+    </header>
 
-/* Navbar */
-nav{
-  background:#0a0a0a;
-  color:white;
-  padding:10px;
-  display:flex;
-  justify-content:space-between;
-}
+    <main>
+      <section class="features container" id="features">
+        <article class="card">
+          <h3>Smart Pantry AI</h3>
+          <p>Auto-recommends what to reorder based on your weekly habits.</p>
+        </article>
+        <article class="card">
+          <h3>Ultra-Fresh Index</h3>
+          <p>Every product shows freshness score and source location in real time.</p>
+        </article>
+        <article class="card">
+          <h3>Dynamic Price Shield</h3>
+          <p>Automatically locks the best available price while you shop.</p>
+        </article>
+      </section>
 
-.logo{color:#00ffcc;font-weight:bold}
+      <section class="products container" id="products">
+        <div class="section-title">
+          <h2>Top Grocery Picks</h2>
+          <p>Curated for quality, nutrition, and speed.</p>
+        </div>
 
-.search{
-  padding:8px;
-  border:none;
-  border-radius:5px;
-}
+        <div class="grid" id="productGrid"></div>
+      </section>
 
-/* Categories */
-.cats{
-  display:flex;
-  gap:10px;
-  padding:10px;
-  overflow:auto;
-}
+      <section class="offer" id="offers">
+        <div class="container offer-wrap">
+          <div>
+            <h2>Weekend Mega Offer</h2>
+            <p>
+              Get free delivery + extra discount using code
+              <strong>NEO20</strong> on orders above $40.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="#">Claim Offer</a>
+        </div>
+      </section>
+    </main>
 
-.cat{
-  background:white;
-  padding:8px 12px;
-  border-radius:20px;
-  cursor:pointer;
-}
+    <footer class="footer" id="contact">
+      <div class="container footer-wrap">
+        <p>© 2026 NeoStore Grocery. Built for fast, modern grocery shopping.</p>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
 
-/* Products */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
-  gap:10px;
-  padding:10px;
-}
+    <script src="script.js"></script>
+  </body>
+</html>
+script.js
+script.js
+New
++31
+-0
 
-.card{
-  background:white;
-  padding:10px;
-  border-radius:10px;
-  text-align:center;
-}
-
-.card img{width:100%;border-radius:10px}
-
-/* Cart */
-.cartbar{
-  position:fixed;
-  bottom:0;
-  width:100%;
-  background:black;
-  color:white;
-  display:flex;
-  justify-content:space-between;
-  padding:10px;
-}
-</style>
-</head>
-
-<body>
-
-<nav>
-<div class="logo">NeoStore</div>
-<input id="search" class="search" placeholder="Search..." onkeyup="searchItem()">
-</nav>
-
-<div class="cats">
-<div class="cat" onclick="filter('all')">All</div>
-<div class="cat" onclick="filter('fruit')">Fruits</div>
-<div class="cat" onclick="filter('drink')">Drinks</div>
-<div class="cat" onclick="filter('snack')">Snacks</div>
-</div>
-
-<div class="grid" id="grid"></div>
-
-<div class="cartbar">
-<span id="count">0 items</span>
-<span>₹<span id="total">0</span></span>
-<button onclick="order()">Order</button>
-</div>
-
-<script>
-let products=[
-{name:"Apple",price:120,cat:"fruit",img:"https://via.placeholder.com/150"},
-{name:"Banana",price:40,cat:"fruit",img:"https://via.placeholder.com/150"},
-{name:"Milk",price:50,cat:"drink",img:"https://via.placeholder.com/150"},
-{name:"Juice",price:80,cat:"drink",img:"https://via.placeholder.com/150"},
-{name:"Chips",price:20,cat:"snack",img:"https://via.placeholder.com/150"}
+const products = [
+  { name: 'Organic Bananas', category: 'Fruits', price: 1.99, score: 97 },
+  { name: 'Farm Eggs (12)', category: 'Dairy', price: 3.79, score: 95 },
+  { name: 'Almond Milk', category: 'Beverages', price: 2.49, score: 92 },
+  { name: 'Baby Spinach', category: 'Vegetables', price: 1.89, score: 96 },
+  { name: 'Sourdough Bread', category: 'Bakery', price: 2.99, score: 93 },
+  { name: 'Atlantic Salmon', category: 'Seafood', price: 8.49, score: 98 },
+  { name: 'Greek Yogurt', category: 'Dairy', price: 4.29, score: 94 },
+  { name: 'Basmati Rice', category: 'Grains', price: 5.39, score: 91 },
 ];
 
-let cart=[];
-let total=0;
+const productGrid = document.getElementById('productGrid');
 
-function load(data){
-let html="";
-data.forEach(p=>{
-html+=`
-<div class="card">
-<img src="${p.img}">
-<h4>${p.name}</h4>
-<p>₹${p.price}</p>
-<button onclick="add('${p.name}',${p.price})">Add</button>
-</div>`;
+products.forEach((item) => {
+  const card = document.createElement('article');
+  card.className = 'product-card';
+  card.innerHTML = `
+    <small>${item.category}</small>
+    <h4>${item.name}</h4>
+    <p class="price">$${item.price.toFixed(2)}</p>
+    <p>Freshness Score: ${item.score}/100</p>
+    <button class="btn btn-secondary full">Add to Cart</button>
+  `;
+  productGrid.appendChild(card);
 });
-document.getElementById("grid").innerHTML=html;
+
+const toggle = document.getElementById('themeToggle');
+toggle.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  toggle.textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
+});
+styles.css
+styles.css
+New
++277
+-0
+
+:root {
+  --bg: #080d16;
+  --panel: #111927;
+  --text: #eef2ff;
+  --muted: #b2bed4;
+  --primary: #2de2a0;
+  --primary-dark: #1bb682;
+  --accent: #54a7ff;
+  --shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
 }
 
-function add(name,price){
-cart.push(name);
-total+=price;
-update();
+* {
+  box-sizing: border-box;
 }
 
-function update(){
-document.getElementById("count").innerText=cart.length+" items";
-document.getElementById("total").innerText=total;
+html,
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top right, #12213f, var(--bg) 45%);
+  color: var(--text);
+  scroll-behavior: smooth;
 }
 
-function filter(cat){
-if(cat=="all"){load(products);return;}
-let f=products.filter(p=>p.cat==cat);
-load(f);
+body.light {
+  --bg: #f4f7ff;
+  --panel: #ffffff;
+  --text: #0d1a30;
+  --muted: #5a6782;
+  --shadow: 0 15px 40px rgba(19, 44, 85, 0.12);
+  background: linear-gradient(120deg, #e6f2ff, #f8fbff 35%, #f4f7ff);
 }
 
-function searchItem(){
-let s=document.getElementById("search").value.toLowerCase();
-let f=products.filter(p=>p.name.toLowerCase().includes(s));
-load(f);
+.container {
+  width: min(1120px, 92%);
+  margin: 0 auto;
 }
 
-function order(){
-let msg="Order: "+cart.join(",")+" Total ₹"+total;
-window.open("https://wa.me/91XXXXXXXXXX?text="+encodeURIComponent(msg));
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 0;
 }
 
-load(products);
-</script>
+.logo {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
 
-</body>
-</html>
+.logo-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-links a,
+.footer a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover,
+.footer a:hover {
+  color: var(--text);
+}
+
+.hero {
+  padding-bottom: 4rem;
+}
+
+.hero-content {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(84, 167, 255, 0.15);
+  color: #95c7ff;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.hero-card {
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(130, 150, 200, 0.2);
+}
+
+.hero-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.25rem;
+}
+
+.hero-card li {
+  margin: 0.6rem 0;
+  color: var(--muted);
+}
+
+.hero-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #35efc2);
+  color: #022216;
+}
+
+.btn-primary:hover {
+  filter: brightness(0.95);
+}
+
+.btn-secondary,
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(130, 150, 200, 0.4);
+  color: var(--text);
+}
+
+.full {
+  width: 100%;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid rgba(130, 150, 200, 0.16);
+  border-radius: 14px;
+  padding: 1.2rem;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.product-card {
+  background: var(--panel);
+  border: 1px solid rgba(130, 150, 200, 0.2);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.product-card h4 {
+  margin: 0.2rem 0;
+}
+
+.price {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.offer {
+  margin: 4rem 0;
+}
+
+.offer-wrap {
+  background: linear-gradient(145deg, #1a2f55, #11182d);
+  border-radius: 18px;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer {
+  border-top: 1px solid rgba(130, 150, 200, 0.2);
+  padding: 1.2rem 0;
+}
+
+.footer-wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .hero-content,
+  .features,
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero-content,
+  .features,
+  .grid,
+  .footer-wrap,
+  .offer-wrap,
+  .section-title {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .offer-wrap,
+  .footer-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
