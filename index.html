@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoStore Pro</title>
+
+<style>
+body{margin:0;font-family:sans-serif;background:#f4f4f4}
+
+/* Navbar */
+nav{
+  background:#0a0a0a;
+  color:white;
+  padding:10px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.logo{color:#00ffcc;font-weight:bold}
+
+.search{
+  padding:8px;
+  border:none;
+  border-radius:5px;
+}
+
+/* Categories */
+.cats{
+  display:flex;
+  gap:10px;
+  padding:10px;
+  overflow:auto;
+}
+
+.cat{
+  background:white;
+  padding:8px 12px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* Products */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:10px;
+  padding:10px;
+}
+
+.card{
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+}
+
+.card img{width:100%;border-radius:10px}
+
+/* Cart */
+.cartbar{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:black;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">NeoStore</div>
+<input id="search" class="search" placeholder="Search..." onkeyup="searchItem()">
+</nav>
+
+<div class="cats">
+<div class="cat" onclick="filter('all')">All</div>
+<div class="cat" onclick="filter('fruit')">Fruits</div>
+<div class="cat" onclick="filter('drink')">Drinks</div>
+<div class="cat" onclick="filter('snack')">Snacks</div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="cartbar">
+<span id="count">0 items</span>
+<span>₹<span id="total">0</span></span>
+<button onclick="order()">Order</button>
+</div>
+
+<script>
+let products=[
+{name:"Apple",price:120,cat:"fruit",img:"https://via.placeholder.com/150"},
+{name:"Banana",price:40,cat:"fruit",img:"https://via.placeholder.com/150"},
+{name:"Milk",price:50,cat:"drink",img:"https://via.placeholder.com/150"},
+{name:"Juice",price:80,cat:"drink",img:"https://via.placeholder.com/150"},
+{name:"Chips",price:20,cat:"snack",img:"https://via.placeholder.com/150"}
+];
+
+let cart=[];
+let total=0;
+
+function load(data){
+let html="";
+data.forEach(p=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<h4>${p.name}</h4>
+<p>₹${p.price}</p>
+<button onclick="add('${p.name}',${p.price})">Add</button>
+</div>`;
+});
+document.getElementById("grid").innerHTML=html;
+}
+
+function add(name,price){
+cart.push(name);
+total+=price;
+update();
+}
+
+function update(){
+document.getElementById("count").innerText=cart.length+" items";
+document.getElementById("total").innerText=total;
+}
+
+function filter(cat){
+if(cat=="all"){load(products);return;}
+let f=products.filter(p=>p.cat==cat);
+load(f);
+}
+
+function searchItem(){
+let s=document.getElementById("search").value.toLowerCase();
+let f=products.filter(p=>p.name.toLowerCase().includes(s));
+load(f);
+}
+
+function order(){
+let msg="Order: "+cart.join(",")+" Total ₹"+total;
+window.open("https://wa.me/91XXXXXXXXXX?text="+encodeURIComponent(msg));
+}
+
+load(products);
+</script>
+
+</body>
+</html>
